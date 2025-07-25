@@ -1,0 +1,21 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use App\Models\Order;
+
+class OrderSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        Order::factory()->count(100)->make()->each(function ($order) {
+            $order->user()->associate(\App\Models\User::inRandomOrder()->first()); 
+            $order->save();
+        });
+    }
+}
