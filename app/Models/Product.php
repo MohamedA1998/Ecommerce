@@ -9,6 +9,10 @@ class Product extends Model
 {
     use HasFactory;
 
+    protected $casts = [
+        'images' => 'array',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -18,7 +22,7 @@ class Product extends Model
         return $this->belongsTo(Brand::class);
     }
 
-    public function items()
+    public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
     }
