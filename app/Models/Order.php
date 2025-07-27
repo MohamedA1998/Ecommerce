@@ -10,6 +10,8 @@ class Order extends Model
     use HasFactory;
 
     public static array $status = ['new', 'processing', 'shipped', 'delivered', 'canceled'];
+    public static array $payment_method = ['stripe' => 'Stripe', 'cod' => 'Cach on Delivery'];
+    public static array $payment_status = ['pending' => 'Pending', 'paid' => 'Paid', 'failed' => 'Failed'];
 
     public function user()
     {
