@@ -47,14 +47,8 @@ class OrderResource extends Resource
                         Forms\Components\ToggleButtons::make('status')->required()->inline()
                             ->default('new')
                             ->options(collect(Order::$status)->mapWithKeys(fn($item) => [$item => ucfirst($item)])->toArray())
-                            ->colors(['new' => 'info', 'processing' => 'warning', 'shipped' => 'success', 'delivered' => 'success', 'canceled' => 'danger'])
-                            ->icons([
-                                'new' => 'heroicon-m-sparkles',
-                                'processing' => 'heroicon-m-arrow-path',
-                                'shipped' => 'heroicon-m-truck',
-                                'delivered' => 'heroicon-m-check-badge',
-                                'canceled' => 'heroicon-m-x-circle'
-                            ]),
+                            ->colors(Order::$statusColor)
+                            ->icons(Order::$statusIcon),
 
                         Forms\Components\Select::make('currency')->required()->default('inr')
                             ->options([
@@ -120,7 +114,7 @@ class OrderResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('user.name')->label('Customer')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('grand_total')->numeric()->sortable()->money('$'),
+                Tables\Columns\TextColumn::make('grand_total')->numeric()->sortable()->money('USD'),
                 Tables\Columns\TextColumn::make('payment_method')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('payment_status')->searchable()->sortable(),
                 Tables\Columns\TextColumn::make('currency')->searchable()->sortable(),
