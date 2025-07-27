@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\OrderResource\Pages;
 use App\Filament\Resources\OrderResource\RelationManagers;
 use App\Filament\Resources\OrderResource\RelationManagers\AddressRelationManager;
+use App\Filament\Resources\OrderResource\Widgets\OrderState;
 use App\Models\Order;
 use App\Models\Product;
 use Filament\Forms;
@@ -152,6 +153,13 @@ class OrderResource extends Resource
     {
         return [
             AddressRelationManager::class,
+        ];
+    }
+
+    public static function getWidgets(): array
+    {
+        return [
+            OrderState::class,
         ];
     }
 
