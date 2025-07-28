@@ -21,9 +21,6 @@ class OrdersRelationManager extends RelationManager
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('id')->label('Order ID')
-                    ->required()
-                    ->maxLength(255),
             ]);
     }
 
@@ -46,7 +43,7 @@ class OrdersRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make(),
+                // Tables\Actions\CreateAction::make(),
             ])
             ->actions([
                 Action::make('View Order')->url(fn(Order $record) => OrderResource::getUrl('view', [$record]))
