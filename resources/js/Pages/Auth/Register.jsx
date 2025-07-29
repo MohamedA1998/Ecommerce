@@ -1,9 +1,4 @@
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
-import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -21,100 +16,178 @@ export default function Register() {
         });
     };
 
-    return (
-        <GuestLayout>
-            <Head title="Register" />
+    return (<>
+        <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
+            <div class="flex h-full items-center">
+                <main class="w-full max-w-md mx-auto p-6">
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                        <div class="p-4 sm:p-7">
+                            <div class="text-center">
+                                <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">Sign up</h1>
+                                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                                    Already have an account?
+                                    <Link href={route("login")} class="text-blue-600 decoration-2 hover:underline font-medium dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600" >
+                                        Sign in here
+                                    </Link>
+                                </p>
+                            </div>
+                            <hr class="my-5 border-slate-300" />
+                            {/* <!-- Form --> */}
+                            <form>
+                                <div class="grid gap-y-4">
+                                    {/* <!-- Form Group --> */}
 
-            <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="name" value="Name" />
+                                    <div>
+                                        <label for="name" class="block text-sm mb-2 dark:text-white">Name</label>
+                                        <div class="relative">
+                                            <input type="text" id="name" name="name" class="py-3 px-4 block w-full border border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600" required aria-describedby="email-error" />
+                                            <div class="hidden absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
+                                                <svg class="h-5 w-5 text-red-500" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p class="hidden text-xs text-red-600 mt-2" id="email-error">Please include a valid email address so we can get back to you</p>
+                                    </div>
 
-                    <TextInput
-                        id="name"
-                        name="name"
-                        value={data.name}
-                        className="mt-1 block w-full"
-                        autoComplete="name"
-                        isFocused={true}
-                        onChange={(e) => setData('name', e.target.value)}
-                        required
-                    />
+                                    <div>
+                                        <label for="email" class="block text-sm mb-2 dark:text-white">Email address</label>
+                                        <div class="relative">
+                                            <input type="email" id="email" name="email" class="py-3 px-4 block w-full border border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600" required aria-describedby="email-error" />
+                                            <div class="hidden absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
+                                                <svg class="h-5 w-5 text-red-500" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p class="hidden text-xs text-red-600 mt-2" id="email-error">Please include a valid email address so we can get back to you</p>
+                                    </div>
+                                    {/* <!-- End Form Group --> */}
 
-                    <InputError message={errors.name} className="mt-2" />
-                </div>
+                                    {/* <!-- Form Group --> */}
+                                    <div>
+                                        <div class="flex justify-between items-center">
+                                            <label for="password" class="block text-sm mb-2 dark:text-white">Password</label>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Email" />
+                                        </div>
+                                        <div class="relative">
+                                            <input type="password" id="password" name="password" class="py-3 border px-4 block w-full border-gray-200 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600" required aria-describedby="password-error" />
+                                            <div class="hidden absolute inset-y-0 end-0 flex items-center pointer-events-none pe-3">
+                                                <svg class="h-5 w-5 text-red-500" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p class="hidden text-xs text-red-600 mt-2" id="password-error">8+ characters required</p>
+                                    </div>
+                                    {/* <!-- End Form Group --> */}
 
-                    <TextInput
-                        id="email"
-                        type="email"
-                        name="email"
-                        value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
-                        onChange={(e) => setData('email', e.target.value)}
-                        required
-                    />
 
-                    <InputError message={errors.email} className="mt-2" />
-                </div>
+                                    <button type="submit" class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600">Sign up</button>
+                                </div>
+                            </form>
+                            {/* <!-- End Form --> */}
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </>);
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
+    // return (
+    //     <GuestLayout>
+    //         <Head title="Register" />
 
-                    <TextInput
-                        id="password"
-                        type="password"
-                        name="password"
-                        value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
-                        onChange={(e) => setData('password', e.target.value)}
-                        required
-                    />
+    //         <form onSubmit={submit}>
+    //             <div>
+    //                 <InputLabel htmlFor="name" value="Name" />
 
-                    <InputError message={errors.password} className="mt-2" />
-                </div>
+    //                 <TextInput
+    //                     id="name"
+    //                     name="name"
+    //                     value={data.name}
+    //                     className="mt-1 block w-full"
+    //                     autoComplete="name"
+    //                     isFocused={true}
+    //                     onChange={(e) => setData('name', e.target.value)}
+    //                     required
+    //                 />
 
-                <div className="mt-4">
-                    <InputLabel
-                        htmlFor="password_confirmation"
-                        value="Confirm Password"
-                    />
+    //                 <InputError message={errors.name} className="mt-2" />
+    //             </div>
 
-                    <TextInput
-                        id="password_confirmation"
-                        type="password"
-                        name="password_confirmation"
-                        value={data.password_confirmation}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
-                        onChange={(e) =>
-                            setData('password_confirmation', e.target.value)
-                        }
-                        required
-                    />
+    //             <div className="mt-4">
+    //                 <InputLabel htmlFor="email" value="Email" />
 
-                    <InputError
-                        message={errors.password_confirmation}
-                        className="mt-2"
-                    />
-                </div>
+    //                 <TextInput
+    //                     id="email"
+    //                     type="email"
+    //                     name="email"
+    //                     value={data.email}
+    //                     className="mt-1 block w-full"
+    //                     autoComplete="username"
+    //                     onChange={(e) => setData('email', e.target.value)}
+    //                     required
+    //                 />
 
-                <div className="mt-4 flex items-center justify-end">
-                    <Link
-                        href={route('login')}
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                    >
-                        Already registered?
-                    </Link>
+    //                 <InputError message={errors.email} className="mt-2" />
+    //             </div>
 
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Register
-                    </PrimaryButton>
-                </div>
-            </form>
-        </GuestLayout>
-    );
+    //             <div className="mt-4">
+    //                 <InputLabel htmlFor="password" value="Password" />
+
+    //                 <TextInput
+    //                     id="password"
+    //                     type="password"
+    //                     name="password"
+    //                     value={data.password}
+    //                     className="mt-1 block w-full"
+    //                     autoComplete="new-password"
+    //                     onChange={(e) => setData('password', e.target.value)}
+    //                     required
+    //                 />
+
+    //                 <InputError message={errors.password} className="mt-2" />
+    //             </div>
+
+    //             <div className="mt-4">
+    //                 <InputLabel
+    //                     htmlFor="password_confirmation"
+    //                     value="Confirm Password"
+    //                 />
+
+    //                 <TextInput
+    //                     id="password_confirmation"
+    //                     type="password"
+    //                     name="password_confirmation"
+    //                     value={data.password_confirmation}
+    //                     className="mt-1 block w-full"
+    //                     autoComplete="new-password"
+    //                     onChange={(e) =>
+    //                         setData('password_confirmation', e.target.value)
+    //                     }
+    //                     required
+    //                 />
+
+    //                 <InputError
+    //                     message={errors.password_confirmation}
+    //                     className="mt-2"
+    //                 />
+    //             </div>
+
+    //             <div className="mt-4 flex items-center justify-end">
+    //                 <Link
+    //                     href={route('login')}
+    //                     className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+    //                 >
+    //                     Already registered?
+    //                 </Link>
+
+    //                 <PrimaryButton className="ms-4" disabled={processing}>
+    //                     Register
+    //                 </PrimaryButton>
+    //             </div>
+    //         </form>
+    //     </GuestLayout>
+    // );
 }
