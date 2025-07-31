@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -12,7 +14,20 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return inertia('Product/Index');
+        // dd();
+        $categories = Category::query()->active()->get();
+
+        $brands = Brand::query()->active()->get();
+
+        $productsQuery = Product::query()
+            ->when(request('categories'), fn($query) => $query->whereIn('category_id', explode(',', request('categories'))))
+            ->when(request('brands'), fn($query) => $query->whereIn('brand_id', explode(',', request('brands'))));
+
+        return inertia('Product/Index', [
+            'categories' => $categories,
+            'brands' => $brands,
+            'products' => $productsQuery->active()->paginate(6),
+        ]);
     }
 
     /**
