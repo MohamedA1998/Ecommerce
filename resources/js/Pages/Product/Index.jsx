@@ -1,62 +1,24 @@
+import FilterItems from "@/Components/FilterItems";
 import Paginate from "@/Components/Paginate";
 import { Link } from "@inertiajs/react";
 
 export default function Index({ categories, brands, products }) {
+    const ProductStatus = [
+        { id: 0, name: 'In Stock' },
+        { id: 1, name: 'On Sale' }
+    ];
+
     return (<>
         <div className="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
             <section className="py-10 bg-gray-50 font-poppins dark:bg-gray-800 rounded-lg">
                 <div className="px-4 py-4 mx-auto max-w-7xl lg:py-6 md:px-6">
                     <div className="flex flex-wrap mb-24 -mx-3">
                         <div className="w-full pr-2 lg:w-1/4 lg:block">
-                            <div className="p-4 mb-5 bg-white border border-gray-200 dark:border-gray-900 dark:bg-gray-900">
-                                <h2 className="text-2xl font-bold dark:text-gray-400"> Categories</h2>
-                                <div className="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
-                                <ul>
-                                    {categories.map(category => (
-                                        <li className="mb-4" key={category.id}>
-                                            <label className="flex items-center dark:text-gray-400 ">
-                                                <input type="checkbox" name="category[]" className="w-4 h-4 mr-2" value={category.id} />
-                                                <span className="text-lg">{category.name}</span>
-                                            </label>
-                                        </li>
-                                    ))}
-                                </ul>
+                            <FilterItems title="Categories" items={categories} />
 
-                            </div>
-                            <div className="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
-                                <h2 className="text-2xl font-bold dark:text-gray-400">Brand</h2>
-                                <div className="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
-                                <ul>
-                                    {brands.map(brand => (
-                                        <li className="mb-4" key={brand.id}>
-                                            <label className="flex items-center dark:text-gray-300">
-                                                <input type="checkbox" className="w-4 h-4 mr-2" value={brand.id} />
-                                                <span className="text-lg dark:text-gray-400">{brand.name}</span>
-                                            </label>
-                                        </li>
-                                    ))}
+                            <FilterItems title="Brands" items={brands} />
 
-
-                                </ul>
-                            </div>
-                            <div className="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
-                                <h2 className="text-2xl font-bold dark:text-gray-400">Product Status</h2>
-                                <div className="w-16 pb-2 mb-6 border-b border-rose-600 dark:border-gray-400"></div>
-                                <ul>
-                                    <li className="mb-4">
-                                        <label htmlFor="" className="flex items-center dark:text-gray-300">
-                                            <input type="checkbox" className="w-4 h-4 mr-2" />
-                                            <span className="text-lg dark:text-gray-400">In Stock</span>
-                                        </label>
-                                    </li>
-                                    <li className="mb-4">
-                                        <label htmlFor="" className="flex items-center dark:text-gray-300">
-                                            <input type="checkbox" className="w-4 h-4 mr-2" />
-                                            <span className="text-lg dark:text-gray-400">On Sale</span>
-                                        </label>
-                                    </li>
-                                </ul>
-                            </div>
+                            <FilterItems title="Product Status" items={ProductStatus} />
 
                             <div className="p-4 mb-5 bg-white border border-gray-200 dark:bg-gray-900 dark:border-gray-900">
                                 <h2 className="text-2xl font-bold dark:text-gray-400">Price</h2>
@@ -100,7 +62,7 @@ export default function Index({ categories, brands, products }) {
                                                 </p>
                                             </div>
                                             <div className="flex justify-center p-4 border-t border-gray-300 dark:border-gray-700">
-                                                <Link href={route('cart.store', product)} className="text-gray-500 flex items-center space-x-2 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-300">
+                                                <Link href={route('cart.store', { product_id: product.id, quantity: 1 })} method='post' className="text-gray-500 flex items-center space-x-2 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-300">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="w-4 h-4 bi bi-cart3 " viewBox="0 0 16 16">
                                                         <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1 5a.5.5 0 0 1-.465.401l-9.397.472L4.415 11H13a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l.84 4.479 9.144-.459L13.89 4H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
                                                     </svg><span>Add to Cart</span>

@@ -27,7 +27,14 @@ class CartController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|integer|min:1',
+        ]);
+        
+        // add product in cart here
+
+        return redirect()->route('cart.index')->with('message', 'Product added to cart successfully!');
     }
 
     /**

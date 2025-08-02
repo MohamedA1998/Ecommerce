@@ -14,7 +14,6 @@ class ProductController extends Controller
      */
     public function index()
     {
-        // dd();
         $categories = Category::query()->active()->get();
 
         $brands = Brand::query()->active()->get();
@@ -51,7 +50,9 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        return inertia('Product/Show');
+        return inertia('Product/Show', [
+            'product' => $product
+        ]);
     }
 
     /**
