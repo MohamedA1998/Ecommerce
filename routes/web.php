@@ -16,6 +16,6 @@ Route::get('/', HomePageContoller::class)->name('home');
 Route::resource('categories', CategoriesController::class)->only('index', 'show');
 Route::resource('products', ProductController::class);
 Route::resource('product.order', OrderController::class);
-Route::resource('cart', CartController::class);
+Route::resource('cart', CartController::class)->middleware('auth');
 
 Route::resource('my-order', MyOrderController::class)->only('index', 'show');

@@ -1,8 +1,8 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useState } from "react";
 
 export default function Show({ product }) {
-
+  const user = usePage().props.auth.user;
   const [quantity, setQuantity] = useState(1);
 
     return (<>
@@ -53,7 +53,8 @@ export default function Show({ product }) {
                     <p className="max-w-md text-gray-700 dark:text-gray-400">{product.description}</p>
                     </div>
                     
-                      <div className="w-32 mb-8 ">
+                      {user && (<>
+                        <div className="w-32 mb-8 ">
                         <label htmlFor="" className="w-full pb-1 text-xl font-semibold text-gray-700 border-b border-blue-300 dark:border-gray-600 dark:text-gray-400">Quantity</label>
                         <div className="relative flex flex-row w-full h-10 mt-6 bg-transparent rounded-lg">
                         <button onClick={() => { setQuantity(quantity - 1) }} className="w-20 h-full text-gray-600 bg-gray-300 rounded-l outline-none cursor-pointer dark:hover:bg-gray-700 dark:text-gray-400 hover:text-gray-700 dark:bg-gray-900 hover:bg-gray-400">
@@ -70,6 +71,7 @@ export default function Show({ product }) {
                           Add to cart
                         </Link>
                       </div>
+                      </>)}
                   </div>
                 </div>
               </div>
