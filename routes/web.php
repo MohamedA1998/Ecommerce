@@ -18,4 +18,6 @@ Route::resource('products', ProductController::class);
 Route::resource('product.order', OrderController::class);
 Route::resource('cart', CartController::class)->middleware('auth');
 
-Route::resource('my-order', MyOrderController::class)->only('index', 'show');
+Route::resource('my-order', MyOrderController::class)
+    ->only('index', 'show')
+    ->middleware('auth');
